@@ -1,11 +1,14 @@
 Summary:        GNOME User Documentation
 Name:           gnome-user-docs
-Version:        3.8.2
-Release:        4%{?dist}
+Version:        3.14.2
+Release:        1%{?dist}
 License:        CC-BY-SA
 URL:            http://help.gnome.org/
 #VCS: git:git://git.gnome.org/gnome-user-docs
-Source:         http://download.gnome.org/sources/gnome-user-docs/3.8/gnome-user-docs-%{version}.tar.xz
+Source:         http://download.gnome.org/sources/gnome-user-docs/3.14/gnome-user-docs-%{version}.tar.xz
+
+Patch0: gnome-user-docs-translations-3.14.patch
+
 Group:          Documentation
 BuildArch:      noarch
 
@@ -14,15 +17,13 @@ BuildRequires: gettext
 BuildRequires: itstool
 BuildRequires: yelp-tools
 
-Patch0: gnome-user-docs-3.8.2_translation-updates.patch
-
 %description
 This package contains end-user documentation for the GNOME desktop
 environment.
 
 %prep
 %setup -q -n gnome-user-docs-%{version}
-%patch0 -p2 -b .translation-updates
+%patch0 -p1 -b .translations
 
 %build
 %configure
@@ -37,6 +38,14 @@ make install DESTDIR=$RPM_BUILD_ROOT INSTALL="install -p"
 %doc COPYING AUTHORS NEWS README
 
 %changelog
+* Tue May 26 2015 Matthias Clasen <mclasen@redhat.com> - 3.14.2-2
+- Update translations
+Related: #1174428
+
+* Tue Nov 11 2014 Kalev Lember <kalevlember@gmail.com> - 3.14.2-1
+- Update to 3.14.2
+- Resolves: #1174428
+
 * Wed Jan 29 2014 Ray Strode <rstrode@redhat.com> 3.8.2-4
 - update tranlsations
   Resolves: #1030353
